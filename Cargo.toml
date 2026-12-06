@@ -1,0 +1,21 @@
+[package]
+name = "wangui"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/neko233-com/wangui"
+description = "Cross-platform native UI and GPU-style framebuffer for Wang, inspired by mygo"
+keywords = ["ui", "gpu", "wang", "game", "native"]
+categories = ["gui"]
+
+[dependencies]
+minifb = "0.27"
+font8x8 = "0.3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[[example]]
+name = "demo"
+path = "examples/demo.rs"
