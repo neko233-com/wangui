@@ -8,12 +8,12 @@ fn main() -> Result<(), minifb::Error> {
         ui.clear(bg);
         ui.rect(0, 0, 820, 56, if dark { 0x0014_181c } else { PANEL });
         ui.text(24, 20, "wangui", TEXT);
-        ui.muted(104, 22, "native UI · framebuffer · ready for Wang bindings");
+        ui.muted(136, 22, "native UI · framebuffer");
         ui.rect(24, 80, 360, 400, if dark { 0x0014_181c } else { PANEL });
         ui.text(40, 96, "Immediate mode", ACCENT);
-        ui.muted(40, 120, "View rebuilds every frame.");
+        ui.muted(40, 124, "View = every frame.");
 
-        let mut col = ui.column(40, 156, 320);
+        let mut col = ui.column(40, 160, 320);
         col.text(&format!("clicks = {clicks}"));
         col.text(if dark { "theme = dark" } else { "theme = light" });
         if col.button("Increment") {
@@ -26,11 +26,11 @@ fn main() -> Result<(), minifb::Error> {
             clicks = 0;
         }
         col.gap(8);
-        col.muted("Esc closes the window.");
+        col.muted("Esc quits.");
 
         ui.rect(420, 80, 376, 400, if dark { 0x0014_181c } else { PANEL });
         ui.text(436, 96, "Framebuffer", SUCCESS);
-        ui.muted(436, 120, "320 × 180 software surface");
+        ui.text_scaled(436, 124, "320 x 180 software surface", MUTED, 1);
         let x = 436;
         let y = 152;
         ui.rect(x, y, 344, 180, 0x0022_2a33);
@@ -38,7 +38,7 @@ fn main() -> Result<(), minifb::Error> {
             let c = if i % 3 == 0 { ACCENT } else if i % 3 == 1 { SUCCESS } else { DANGER };
             ui.rect(x + 8 + i * 10, y + 8, 6, 40 + (i % 5) * 18, c);
         }
-        ui.text(x + 8, y + 120, &format!("frame budget: 60 fps · clicks {clicks}"), TEXT);
+        ui.text_scaled(x + 8, y + 120, &format!("60 fps · clicks {clicks}"), TEXT, 1);
         ui.rect(x + 8, y + 148, 120, 12, MUTED);
         ui.rect(x + 8, y + 148, 4 + clicks.min(120) as i32, 12, ACCENT);
         if clicks > 0 {

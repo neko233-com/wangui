@@ -5,6 +5,8 @@ language, inspired by [mygo](https://github.com/egoist/mygo).
 
 `wangui` keeps the part of mygo that matters for game tools and editors:
 
+![wangui demo](docs/screenshot.png)
+
 - **View is a function** called every frame; no retained widget tree to sync.
 - **Persistent state stays in the caller**, not inside widgets.
 - **Immediate-mode input**: `if ui.button(...) { ... }`.
